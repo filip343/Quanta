@@ -3,7 +3,19 @@
     "allow": [
       "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\filip\\\\Documents\\\\programowanie\\\\test_website\" -Force -Recurse)",
       "Bash(Select-Object FullName, PSIsContainer)",
-      "Bash(Sort-Object FullName)"
+      "Bash(Sort-Object FullName)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\filip\\\\Documents\\\\programowanie\\\\test_website\" -Force)",
+      "Bash(Select-Object Name, Mode)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\filip\\\\Documents\\\\programowanie\\\\test_website\\\\node_modules\\\\next\\\\dist\\\\docs\" -Recurse | Select-Object -ExpandProperty FullName | ForEach-Object { $_ -replace [regex]::Escape\\(\"C:\\\\Users\\\\filip\\\\Documents\\\\programowanie\\\\test_website\\\\\"\\), \"\" })",
+      "Bash(npx tsc *)",
+      "Bash(curl *)",
+      "Bash(npm run *)",
+      "Bash(git *)",
+      "Bash(cmd *)",
+      "PowerShell($envExists = Test-Path \"backend\\\\.env\"; $dbExists = Test-Path \"backend\\\\data\\\\app.db\"; \"env=$envExists db=$dbExists\")",
+      "PowerShell(npm *)",
+      "PowerShell(try { \\(Invoke-WebRequest -Uri http://localhost:4000/health -UseBasicParsing -TimeoutSec 5\\).Content } catch { \"ERROR: $_\" })",
+      "PowerShell(Get-ChildItem backend -Force | Where-Object { $_.Name -ne 'node_modules' } | Select-Object -ExpandProperty Name)"
     ]
   }
 }
